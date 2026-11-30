@@ -98,6 +98,8 @@ Once your vault holds your own content, don't overwrite it with a whole new copy
 
 Leave `00_總覽/術語表.md` and `00_總覽/研究設計速查.md` alone, since you have filled them in, and don't touch `01_理論` through `06_方法`, which hold your notes. If you changed any templates yourself, save a copy of those files before overwriting and add the changes you want to keep back afterwards. Existing notes don't need rewriting; add any missing fields following the new template.
 
+Vaults created before 2026-12-01 have a `.gitignore` that doesn't exclude cropped figures yet. Open your `.gitignore` and add the line `03_文獻筆記/附件_模型圖/` yourself (see "License" for why).
+
 ## Reporting problems
 
 If a template or prompt is wrong, or the steps don't work, report it in [Issues](https://github.com/wayhong0928/thesis-notes-template/issues).
@@ -115,3 +117,5 @@ If a template or prompt is wrong, or the steps don't work, report it in [Issues]
 ## License
 
 MIT. Davis (1989), quoted in the example note, is copyrighted by its original publisher; the note excerpts only definitions and figures, with page numbers.
+
+Figures you crop from PDFs stay out of git by default, because `.gitignore` excludes `03_文獻筆記/附件_模型圖/`. If your vault lives in a private repo and you want the figures backed up, delete that line. Your literature notes will contain quotes and excerpts from the papers, so keep the whole vault in a private repo and don't make it public.

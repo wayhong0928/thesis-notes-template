@@ -8,10 +8,12 @@
 .obsidian/hotkeys.json
 .trash/
 
-# 論文 PDF 與轉出的文字（大多有版權）
+# 論文 PDF、轉出的文字、從 PDF 裁下的圖（大多有版權）
 _pdf/
 _text/
 _附件/
+# 筆記庫放私有 repo、想連圖一起備份，刪掉下一行
+03_文獻筆記/附件_模型圖/
 
 .DS_Store
 Thumbs.db
