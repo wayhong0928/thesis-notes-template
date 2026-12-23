@@ -7,6 +7,8 @@ formulas:
 properties:
   file.name:
     displayName: citekey
+  note.note_level:
+    displayName: 筆記深度
   note.paper_type:
     displayName: 類型
   note.method:
@@ -29,6 +31,7 @@ views:
     order:
       - file.name
       - year
+      - note_level
       - paper_type
       - method
       - sample
@@ -50,5 +53,24 @@ views:
     order:
       - file.name
       - year
+      - note_level
       - paper_type
       - status
+  - type: table
+    name: 速記
+    filters:
+      and:
+        - 'note_level == "速記"'
+    order:
+      - file.name
+      - year
+      - method
+      - sample
+      - theory
+      - 連結的概念筆記
+      - verified
+      - 讀過摘要方法
+      - 讀完全文
+    sort:
+      - property: year
+        direction: ASC

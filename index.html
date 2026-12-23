@@ -131,7 +131,7 @@ header h1 { padding-right: 44px; }
 
 <header>
   <h1>論文筆記庫範本</h1>
-  <p class="lead">給碩士生用的 Obsidian 筆記庫。讀過的論文、研究的構念、假說的推導，分成五種筆記存放，寫第二章、第三章時直接從筆記取材。範本附了模板、填寫規則、一張文獻矩陣，以及可以直接貼給 AI 的 prompt。</p>
+  <p class="lead">給碩士生用的 Obsidian 筆記庫。讀過的論文、研究的構念、假說的推導，分成五種筆記存放，寫第二章，以及第三章的假說和分析門檻時，從筆記取材。範本附了模板、填寫規則、一張文獻矩陣，以及可以直接貼給 AI 的 prompt。</p>
   <div class="actions">
     <a class="btn primary" href="https://github.com/wayhong0928/thesis-notes-template">到 GitHub 下載</a>
     <a class="btn" href="https://github.com/wayhong0928/thesis-notes-template/blob/main/00_%E7%B8%BD%E8%A6%BD/prompt.md">看 prompt</a>
@@ -161,7 +161,7 @@ header h1 { padding-right: 44px; }
 <ol class="fam-stages">
 <li class="fam-stage" style="--i:1"><b>找題目</b><a class="fam-chip" href="https://github.com/wayhong0928/mis-thesis-skills">thesis-toolkit</a></li>
 <li class="fam-stage fam-on" style="--i:2"><b>讀文獻</b><span class="fam-chip fam-here" aria-current="page">論文筆記庫範本<em class="fam-tag">你在這裡</em></span></li>
-<li class="fam-stage fam-on" style="--i:3"><b>設計與分析</b><span class="fam-chip fam-here" aria-current="page">論文筆記庫範本<em class="fam-tag">你在這裡</em></span></li>
+<li class="fam-stage" style="--i:3"><b>設計與分析</b><a class="fam-chip" href="#notes">假說推導：推演卡</a></li>
 <li class="fam-stage" style="--i:4"><b>寫論文</b><a class="fam-chip" href="https://github.com/wayhong0928/mis-thesis-skills">thesis-toolkit</a></li>
 <li class="fam-stage" style="--i:5"><b>口試與修訂</b><a class="fam-chip" href="https://wayhong0928.github.io/md-to-slides/">md-to-slides</a></li>
 </ol>
@@ -187,6 +187,7 @@ header h1 { padding-right: 44px; }
   <h2 id="fam-limits-h">限制</h2>
   <div class="fam-box">
   <p>範本不會替你讀論文。AI 寫的論文卡要在新對話對回原文，不通過的地方自己回 PDF 看；對你研究的用處標成〔推論〕的句子，自己改寫或刪掉。「本研究的切入點」也由你來寫。</p>
+  <p>核對過的筆記，保證的是忠於原文。理論借得對不對、構念分不分得開、主張有沒有超過研究設計，要用 <code>研究設計速查.md</code> 的三張表和 prompt 第 6 段另外檢查。量表題項、資料分析和結果不在範本裡。</p>
   <p>從 PDF 裁下的模型圖預設不進 git；你的文獻筆記會有原文引句和摘錄，整個筆記庫請放私有 repo，不要公開。</p>
   </div>
 </section>
@@ -204,7 +205,7 @@ header h1 { padding-right: 44px; }
     <div class="card">
       <h3>論文卡</h3>
       <div class="folder"><code>03_文獻筆記</code>，一篇論文一張</div>
-      <p>分實證型、理論型、方法型三種模板。數字和定義附 PDF 頁碼，原文找不到就寫 TBD。</p>
+      <p>分實證型、理論型、方法型三種模板。數字和定義附 PDF 頁碼，原文找不到就寫 TBD。還在篩文獻時用速記版，三到五分鐘一篇。</p>
     </div>
     <div class="card">
       <h3>構念卡</h3>
@@ -250,7 +251,7 @@ header h1 { padding-right: 44px; }
       </ul>
     </div>
   </figure>
-  <p style="margin-top:12px">另外兩份總表放在 <code>00_總覽</code>：<code>術語表.md</code> 固定每個構念的中文譯名，<code>研究設計速查.md</code> 放研究問題和假說表。整個筆記庫只有這張表和推演卡寫假說編號，假說改版時，論文卡一份都不用動。</p>
+  <p style="margin-top:12px">另外兩份總表放在 <code>00_總覽</code>：<code>術語表.md</code> 固定每個構念的中文譯名，<code>研究設計速查.md</code> 放研究問題、假說表，以及理論借用、構念邊界、主張強度三張表。整個筆記庫只有研究設計速查和推演卡寫假說編號，假說改版時，論文卡一份都不用動。</p>
 </section>
 
 <section>
@@ -262,7 +263,8 @@ header h1 { padding-right: 44px; }
     <li><strong>開新對話核對</strong>寫筆記的那個對話看不出自己的錯，換一個對話，最好換一個模型，逐條對回原文。<div class="prompt">Prompt 第 3 段：抽查數字、頁碼、構念有沒有被改名、用詞有沒有比研究設計更強。</div></li>
     <li><strong>寫推演卡</strong>每條假說一張，看清楚每條箭頭要靠哪幾篇撐；證據不夠就回第 3 步。<div class="prompt">Prompt 第 5 段：檢查推導有沒有跳步、證據型態填得對不對。</div></li>
     <li><strong>收料進構念卡</strong>打開構念卡，從反向連結把論文卡的材料整理成定義、共識、爭議。<div class="prompt">Prompt 第 4 段：AI 整理草稿，每句標出來自哪張論文卡。</div></li>
-    <li><strong>寫正文</strong>面對構念卡、推演卡、方法卡寫 <code>04_論文草稿</code>，不直接面對論文卡。參考文獻交給 Zotero 產生。</li>
+    <li><strong>寫正文</strong>面對構念卡、推演卡、方法卡寫 <code>04_論文草稿</code>，不直接面對論文卡。引用寫成 <code>[@citekey]</code>，轉成 Word 後由 Zotero 產生參考文獻。</li>
+    <li><strong>論證健檢</strong>計畫書定稿、收資料前、口試前各做一次。<div class="prompt">Prompt 第 6 段：對照三張表和草稿，列出理論稱呼、構念重疊、用詞過強的地方，不改檔。</div></li>
   </ol>
 </section>
 
@@ -276,6 +278,7 @@ header h1 { padding-right: 44px; }
       <tr><td>核對</td><td>在新對話逐條對回原文，列出不通過的地方</td><td>不通過的地方自己回 PDF 再看一次，處理完填上 <code>verified</code> 日期</td></tr>
       <tr><td>構念卡</td><td>從論文卡整理共識與爭議，每句附來源</td><td>抽 3 個來源回論文卡核對，「本研究的切入點」自己寫</td></tr>
       <tr><td>推演卡</td><td>找推導跳步、檢查證據型態</td><td>補得起來的自己補，補不起來的帶去問老師</td></tr>
+      <tr><td>論證健檢</td><td>對照三張表，列出撐不住的地方和原句位置</td><td>先填好三張表，每個問題回到原句自己判斷</td></tr>
     </tbody>
   </table>
   </div>
@@ -288,7 +291,7 @@ header h1 { padding-right: 44px; }
 <div class="fam-grid">
 <a class="fam-card" href="https://wayhong0928.github.io/mis-thesis-guide/"><small>網站</small><b>論文指南</b><span>研究方法、論文寫作和口試，每一站該怎麼做的說明。</span></a>
 <a class="fam-card" href="https://github.com/wayhong0928/mis-thesis-skills"><small>Claude Code 外掛</small><b>thesis-toolkit</b><span>幫你收斂題目、稽核研究問題、檢查學術寫法的 SKILL。</span></a>
-<div class="fam-card fam-here" aria-current="page"><small>Obsidian 範本</small><b>論文筆記庫範本</b><span>文獻筆記、構念卡和假說推導放在同一個筆記庫，寫第二、三章時直接取材。</span><em class="fam-tag">你在這裡</em></div>
+<div class="fam-card fam-here" aria-current="page"><small>Obsidian 範本</small><b>論文筆記庫範本</b><span>文獻筆記、構念卡和假說推導放在同一個筆記庫，寫第二章和研究假說時直接取材。</span><em class="fam-tag">你在這裡</em></div>
 <a class="fam-card" href="https://wayhong0928.github.io/md-to-slides/"><small>簡報工具</small><b>md-to-slides</b><span>用 Markdown 寫簡報，挑場合和主題就有一份範例可以改。</span></a>
 <a class="fam-card" href="https://wayhong0928.github.io/claude-workflow-template/"><small>Claude Code 設定</small><b>Claude Code 工作流 template</b><span>開場接上次進度，產出交給另一個 agent 驗收，論文跨很多 session 也不會斷。</span></a>
 <a class="fam-card" href="https://wayhong0928.github.io/ai-agent-notes/"><small>網站</small><b>AI Agent 筆記</b><span>Claude、Codex 這類 AI 代理工具的概念、設定和協作方式。</span></a>

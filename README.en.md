@@ -2,7 +2,7 @@
 
 # thesis-notes-template
 
-An Obsidian vault template for master's students taking thesis notes: templates for five kinds of notes, rules for filling in literature notes, a literature matrix, and five prompts you can paste straight into an AI tool. Download, unzip, and open the folder in Obsidian.
+An Obsidian vault template for master's students taking thesis notes: templates for five kinds of notes, rules for filling in literature notes, a literature matrix, and prompts you can paste straight into an AI tool (one for installation, six for the work itself). Download, unzip, and open the folder in Obsidian.
 
 **All notes, templates, and prompts are in Traditional Chinese.** This page is the only English part.
 
@@ -25,14 +25,14 @@ Intro page (Chinese): <https://wayhong0928.github.io/thesis-notes-template/>
 ```
 00_總覽/                 Overview
 ├── 開始使用.md          Getting started: the short version
-├── 研究設計速查.md      Research design sheet: research questions, hypothesis table, which constructs each hypothesis uses
+├── 研究設計速查.md      Research design sheet: research questions, hypothesis table, which constructs each hypothesis uses, borrowed theory, construct boundaries, claim strength
 ├── 術語表.md            Glossary: standard Chinese translation, English name, scale source, and aliases in the literature for each construct
 ├── 文獻筆記填寫規則.md  Literature note rules: page numbers, figures, TBD, construct translations, evidence-strength wording, self-check list
-├── prompt.md            Install prompt plus five working prompts (web app and CLI versions)
+├── prompt.md            Install prompt plus six working prompts (the six come in web app and CLI versions)
 └── 文獻矩陣.base        Literature matrix: all literature notes in one table
 01_理論/ (theories)  02_變數/ (variables)  03_文獻筆記/ (literature notes)
 04_論文草稿/ (thesis drafts)  05_假設推演/ (hypothesis derivations)  06_方法/ (methods)
-07_模板/                 Templates: theory, variable, three types of literature note, hypothesis derivation, method (7 in total)
+07_模板/                 Templates: theory, variable, three types of literature note plus a quick version, hypothesis derivation, method (8 in total)
 _tools/                  extract_text.py turns a PDF into text with page markers; crop_figure.py crops a figure out of a PDF page
 ```
 
@@ -43,7 +43,9 @@ Folders `01` to `06` each have a `說明.md` (readme) with its file naming rules
 - **Literature notes don't carry your own hypothesis numbers.** A paper note links only to construct notes. Hypothesis numbers appear only in `研究設計速查.md` and in the `hypothesis` field of derivation notes, so when you revise or renumber hypotheses, no literature note has to change.
 - **Derivation notes are named after the relationship** (`知覺有用性→使用意圖`), with no H number in the file name.
 - **Constructs from the original paper are translated as the paper names them**, not renamed to match your study. The mapping lives only in the variable table.
-- **Write TBD rather than something wrong.** Chapter 2 draws directly on these notes.
+- **Write TBD rather than something wrong.** Chapter 2 draws directly on these notes. A checked note is faithful to the paper; whether you borrowed the theory correctly, whether your constructs are distinct, and whether your claims go beyond your design are checked separately, with sections 5 to 7 of `研究設計速查.md` and prompt 6.
+- **Literature notes come in two depths.** While screening papers, write a quick note in three to five minutes. Upgrade it to a full note when the paper supports a hypothesis, grounds your theory, or supplies a scale.
+- **Citations are always written as `[@citekey]`**, so they stay linked to Zotero after conversion to Word. The steps are in [`04_論文草稿/說明.md`](04_論文草稿/說明.md) (Chinese).
 - **Check AI-written notes in a new conversation.** The conversation that wrote a note can't see its own mistakes.
 
 ## First-week checklist
@@ -81,22 +83,27 @@ flowchart LR
 A derivation note feeds both chapters: the last paragraph of the matching theory section in chapter 2, and the research hypotheses in chapter 3.
 
 1. **Find papers**: check which hypotheses in `研究設計速查.md` have thin evidence and search with that gap in mind.
-2. **Read and take notes**: highlight the PDF in Zotero and write the paper note following the rules.
+2. **Read and take notes**: highlight the PDF in Zotero and write the paper note following the rules; if you aren't sure you will use the paper, write a quick note first.
 3. **Derive hypotheses**: write the derivation note first to see which papers each arrow needs; if evidence is missing, go back to step 1.
 4. **Gather into construct notes**: open a construct note, use its backlinks to see which paper notes supply material, and organize it into definitions, agreements, and disputes.
 5. **Write the thesis**: write `04_論文草稿` from construct, derivation, and method notes, not from paper notes directly.
-6. **Wrap up**: generate the reference list from Zotero; go through the hypothesis table and confirm each hypothesis has literature in chapter 2 and a derivation in chapter 3.
+6. **Wrap up**: convert the draft to Word following [`04_論文草稿/說明.md`](04_論文草稿/說明.md) and let Zotero generate the reference list; go through the hypothesis table and confirm each hypothesis has literature in chapter 2 and a derivation in chapter 3.
+
+Run prompt 6, the argument check, three times: when you finalize the proposal, before you collect data, and before the defense.
 
 ## Updating
 
-Once your vault holds your own content, don't overwrite it with a whole new copy. Download the new version (unzip the ZIP into a separate folder, or clone it somewhere else) and copy only these four items into your vault, replacing the old ones:
+Once your vault holds your own content, don't overwrite it with a whole new copy. Download the new version (unzip the ZIP into a separate folder, or clone it somewhere else) and copy only these five items into your vault, replacing the old ones:
 
 - the whole `07_模板/` folder
 - the whole `_tools/` folder
 - `00_總覽/文獻筆記填寫規則.md`
 - `00_總覽/prompt.md`
+- `00_總覽/文獻矩陣.base`
 
-Leave `00_總覽/術語表.md` and `00_總覽/研究設計速查.md` alone, since you have filled them in, and don't touch `01_理論` through `06_方法`, which hold your notes. If you changed any templates yourself, save a copy of those files before overwriting and add the changes you want to keep back afterwards. Existing notes don't need rewriting; add any missing fields following the new template.
+Leave `00_總覽/術語表.md` and `00_總覽/研究設計速查.md` alone, since you have filled them in, and don't touch `01_理論` through `06_方法`, which hold your notes. If you changed any templates or the matrix yourself, save a copy of those files before overwriting and add the changes you want to keep back afterwards. Existing notes don't need rewriting; add any missing fields following the new template.
+
+In vaults created before 2026-12-23, `研究設計速查.md` doesn't have sections 5 to 7 yet. Copy those three sections from the new version, paste them at the end of yours, and delete the rows marked （示範） (example).
 
 Vaults created before 2026-12-01 have a `.gitignore` that doesn't exclude cropped figures yet. Open your `.gitignore` and add the line `03_文獻筆記/附件_模型圖/` yourself (see "License" for why).
 
