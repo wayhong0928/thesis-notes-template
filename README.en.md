@@ -45,7 +45,7 @@ Folders `01` to `06` each have a `說明.md` (readme) with its file naming rules
 - **Constructs from the original paper are translated as the paper names them**, not renamed to match your study. The mapping lives only in the variable table.
 - **Write TBD rather than something wrong.** Chapter 2 draws directly on these notes. A checked note is faithful to the paper; whether you borrowed the theory correctly, whether your constructs are distinct, and whether your claims go beyond your design are checked separately, with sections 5 to 7 of `研究設計速查.md` and prompt 6.
 - **Literature notes come in two depths.** While screening papers, write a quick note in three to five minutes. Upgrade it to a full note when the paper supports a hypothesis, grounds your theory, or supplies a scale.
-- **Citations are always written as `[@citekey]`**, so they stay linked to Zotero after conversion to Word. The steps are in [`04_論文草稿/說明.md`](04_論文草稿/說明.md) (Chinese).
+- **Citations are always written as `[@citekey]`**, so Zotero can keep managing them after you convert the draft to Word with Pandoc. The steps, and what hasn't been tested yet, are in [`04_論文草稿/說明.md`](04_論文草稿/說明.md) (Chinese).
 - **Check AI-written notes in a new conversation.** The conversation that wrote a note can't see its own mistakes.
 
 ## First-week checklist
@@ -93,15 +93,16 @@ Run prompt 6, the argument check, three times: when you finalize the proposal, b
 
 ## Updating
 
-Once your vault holds your own content, don't overwrite it with a whole new copy. Download the new version (unzip the ZIP into a separate folder, or clone it somewhere else) and copy only these five items into your vault, replacing the old ones:
+Once your vault holds your own content, don't overwrite it with a whole new copy. Download the new version (unzip the ZIP into a separate folder, or clone it somewhere else) and copy only these six items into your vault, replacing the old ones:
 
 - the whole `07_模板/` folder
-- the whole `_tools/` folder
+- the whole `_tools/` folder (keep the `zotero.lua` you added yourself)
 - `00_總覽/文獻筆記填寫規則.md`
 - `00_總覽/prompt.md`
 - `00_總覽/文獻矩陣.base`
+- `04_論文草稿/說明.md`
 
-Leave `00_總覽/術語表.md` and `00_總覽/研究設計速查.md` alone, since you have filled them in, and don't touch `01_理論` through `06_方法`, which hold your notes. If you changed any templates or the matrix yourself, save a copy of those files before overwriting and add the changes you want to keep back afterwards. Existing notes don't need rewriting; add any missing fields following the new template.
+Leave `00_總覽/術語表.md` and `00_總覽/研究設計速查.md` alone, since you have filled them in, and don't touch anything else in `01_理論` through `06_方法`, which hold your notes. If you changed any templates or the matrix yourself, save a copy of those files before overwriting and add the changes you want to keep back afterwards. Existing notes don't need rewriting; add any missing fields following the new template.
 
 In vaults created before 2026-12-23, `研究設計速查.md` doesn't have sections 5 to 7 yet. Copy those three sections from the new version, paste them at the end of yours, and delete the rows marked （示範） (example).
 
