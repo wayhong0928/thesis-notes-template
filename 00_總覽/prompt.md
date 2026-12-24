@@ -22,7 +22,7 @@ CLI 版直接讀 Zotero 裡的 PDF，不用另外複製或改名：AI 透過 Bet
    - Zotero（winget：DigitalScholar.Zotero；brew：--cask zotero）
    - Obsidian（winget：Obsidian.Obsidian；brew：--cask obsidian）
    - Python 3（已經有 3.9 以上就跳過；winget：Python.Python.3.12；brew：python）
-3. 用 python -m pip install pymupdf 裝 PyMuPDF，裝完 import 一次確認。
+3. 用 python -m pip install pymupdf 裝 PyMuPDF，裝完 import 一次確認。Mac 的指令是 python3；系統擋下直接安裝時，先做第 4 步，再到範本資料夾裡跑 python3 -m venv .venv，把 PyMuPDF 裝進這個虛擬環境。
 4. 問我範本要放在哪個資料夾，把 https://github.com/wayhong0928/thesis-notes-template 下載到那裡。有 git 就用 git clone，沒有就下載 main 分支的 ZIP 解壓縮。
 5. 查 https://api.github.com/repos/retorquere/zotero-better-bibtex/releases/latest ，把 .xpi 檔下載到我的「下載」資料夾。下載完核對檔案大小跟 GitHub 上列的一樣，不一樣就刪掉重新下載。告訴我檔案位置。
 6. 接下來要在畫面上點的步驟，一次只給我一步，我說「好了」再給下一步：
@@ -102,7 +102,7 @@ CLI 版直接讀 Zotero 裡的 PDF，不用另外複製或改名：AI 透過 Bet
 如果我寫的是「先列給我挑」：送 {"jsonrpc":"2.0","method":"item.search","params":[""]}，列出 03_文獻筆記/ 裡還沒有筆記、或只有速記版（note_level 是速記）的文獻（citekey、第一作者、年份、標題），等我挑完再開始。
 每一篇照這個流程：
 1. 送 {"jsonrpc":"2.0","method":"item.attachments","params":["{citekey}"]}，回傳裡副檔名是 .pdf 的 path 就是 Zotero 裡的 PDF。直接讀這個檔案，不要複製、搬移或改名。查不到 PDF、或有好幾個 PDF 不知道用哪個，就停下來問我。
-2. 如果 _text/{citekey}.txt 還不存在，跑 python _tools/extract_text.py {citekey}。它會把 PDF 轉成純文字，每頁開頭加一行「===== PDF p. N =====」（N 從 1 起算），存成 _text/{citekey}.txt。第 1 步選定的 PDF 如果不是 Zotero 裡唯一的那個，加 --pdf "PDF 路徑" 指定。
+2. 如果 _text/{citekey}.txt 還不存在，跑 python _tools/extract_text.py {citekey}（Mac 的指令是 python3；資料夾裡有 .venv 的話，這份說明裡的 python 都換成 .venv/bin/python）。它會把 PDF 轉成純文字，每頁開頭加一行「===== PDF p. N =====」（N 從 1 起算），存成 _text/{citekey}.txt。第 1 步選定的 PDF 如果不是 Zotero 裡唯一的那個，加 --pdf "PDF 路徑" 指定。
 3. 讀完整份文字檔再動筆，不能只讀摘要和結論。表格在文字檔裡看不懂時，回去看那一頁 PDF。
 4. 依規則第一節選模板，照 07_模板/ 對應檔案的結構寫到 03_文獻筆記/{citekey}.md。這篇已經有速記版的話，在同一個檔案升級：我寫的句子搬到對應的欄位，不要改寫，我勾過的閱讀進度保留，verified 清空，刪掉 note_level 那一行。{{title}} 換成論文標題，模板裡的 HTML 註解刪掉。原文模型圖用 python _tools/crop_figure.py {citekey} PDF頁序 圖號 x0 y0 x1 y1 從 PDF 裁下來，座標是頁面寬高的比例（0 到 1）；先用 0 0 1 1 裁整頁看圖在哪裡再縮小範圍，裁完打開 PNG 確認圖完整、沒切到圖說或正文。第 2 步有加 --pdf 的，這裡也加同一個 --pdf。
 5. 頁碼一律用文字檔的分頁標記數，標之前回文字檔確認那句話在哪一頁，不要憑大概位置標。
@@ -139,7 +139,7 @@ CLI 版直接讀 Zotero 裡的 PDF，不用另外複製或改名：AI 透過 Bet
 **CLI 版**：
 
 ```text
-請核對 03_文獻筆記/⟨citekey⟩.md，對照 _text/⟨citekey⟩.txt（PDF 轉出的文字，「===== PDF p. N =====」是分頁標記）。文字檔不存在、或要看表格原貌時，照 00_總覽/prompt.md 第 2 段 CLI 版的第 1、2 步找到 Zotero 裡的 PDF 原檔（Zotero 要開著），文字檔不存在就跑 python _tools/extract_text.py ⟨citekey⟩ 產生。只做核對，除了 _text/ 裡的文字檔，不要建立或修改任何檔案。
+請核對 03_文獻筆記/⟨citekey⟩.md，對照 _text/⟨citekey⟩.txt（PDF 轉出的文字，「===== PDF p. N =====」是分頁標記）。文字檔不存在、或要看表格原貌時，照 00_總覽/prompt.md 第 2 段 CLI 版的第 1、2 步找到 Zotero 裡的 PDF 原檔（Zotero 要開著），文字檔不存在就跑 python _tools/extract_text.py ⟨citekey⟩ 產生（Mac 的指令是 python3；資料夾裡有 .venv 的話，換成 .venv/bin/python）。只做核對，除了 _text/ 裡的文字檔，不要建立或修改任何檔案。
 先讀 00_總覽/文獻筆記填寫規則.md。逐條檢查，每條回報「通過／不通過」，不通過要寫出筆記原句、PDF 原句和頁碼。下面用的是實證型筆記的章節名稱；理論型、方法型就找對應的那一節，沒有對應的項目回報「不適用」。
 1. 抽 10 個數字回文字檔對，要一字不差（數字少於 10 個就全查）。
 2. 研究結果表的列數，是否等於原論文檢驗的假說或路徑數；速覽的成立數是否和表格一致。

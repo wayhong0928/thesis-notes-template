@@ -18,5 +18,6 @@ _附件/
 .DS_Store
 Thumbs.db
 
-# Python 快取
+# Python 快取與虛擬環境
 __pycache__/
+.venv/
