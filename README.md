@@ -4,9 +4,9 @@
 
 給碩士生用的 Obsidian 論文筆記庫範本：五種筆記的模板、文獻筆記的填寫規則、一張文獻矩陣表，和可以直接貼給 AI 的 prompt（安裝一段、工作六段）。下載解壓縮，用 Obsidian 打開就能用。
 
-Prompt 只是文字，不綁特定 AI 工具，repo 裡也沒有任何 AI 工具的設定檔。目前用 Claude Code 和 Codex 測過部分段落，網頁版、Mac 和從零安裝還沒測；哪幾段測過、怎麼測的，見 mis-thesis-guide [範本說明頁](https://wayhong0928.github.io/mis-thesis-guide/pages/thesis-notes-template.html)第七節。
+Prompt 只是文字，不綁特定 AI 工具，repo 裡也沒有任何 AI 工具的設定檔。目前用 Claude Code 和 Codex 測過部分段落，網頁版、Mac 和從零安裝還沒測；哪幾段測過、怎麼測的，見論文指南[範本說明頁](https://wayhong0928.github.io/mis-thesis-guide/pages/thesis-notes-template.html)的「這些提示詞測過哪些」。
 
-介紹頁：<https://wayhong0928.github.io/thesis-notes-template/>
+五種筆記長什麼樣，還有從安裝到論證健檢的八個步驟，見介紹頁：<https://wayhong0928.github.io/thesis-notes-template/>
 
 ## 下載與開啟
 
@@ -14,9 +14,10 @@ Prompt 只是文字，不綁特定 AI 工具，repo 裡也沒有任何 AI 工具
 
 **自己來**：
 
-1. 按這頁上方的綠色 **Code** → **Download ZIP**，解壓縮到你想放的地方（例：`文件/碩士論文/02_筆記`）。
-2. 打開 Obsidian，選「開啟資料夾作為儲存庫」（Open folder as vault），選剛解壓縮的資料夾。
-3. 先讀 `00_總覽/開始使用.md`。
+1. 裝好 [Obsidian](https://obsidian.md/download)（筆記軟體）和 [Zotero](https://www.zotero.org/download/)（管理文獻的軟體），兩個都免費。
+2. 按這頁上方的綠色 **Code** → **Download ZIP**，解壓縮到你想放的地方（例：`文件/碩士論文/02_筆記`）。
+3. 打開 Obsidian，選「開啟資料夾作為儲存庫」（Open folder as vault），選剛解壓縮的資料夾。
+4. 先讀 `00_總覽/開始使用.md`。
 
 ## 裡面有什麼
 
@@ -35,16 +36,6 @@ _tools/                  extract_text.py 把 PDF 轉成標好頁碼的文字，c
 
 `01` 到 `06` 每個資料夾裡的 `說明.md` 寫了檔名規則和用法。`Davis1989`、`PU_知覺有用性`、`知覺有用性→使用意圖` 三份是填好的示範，看懂後可以刪。
 
-## 幾個設計上的決定
-
-- **文獻筆記不寫你自己的假說編號。** 論文卡只連到構念卡；假說編號只出現在 `研究設計速查.md` 和推演卡的 `hypothesis` 欄。假說改版、重新編號時，文獻筆記一份都不用動。
-- **推演卡用關係命名**（`知覺有用性→使用意圖`），不把 H 編號放進檔名。
-- **原論文的構念照原文翻**，不改成你研究的構念名稱，對應關係只寫在變項表。
-- **寧可寫 TBD，也不能寫錯。** 第二章會直接從筆記取材。核對過的筆記，保證的是忠於原文；理論借得對不對、構念分不分得開、主張有沒有超過研究設計，要用 `研究設計速查.md` 第五到七節和 prompt 第 6 段另外檢查。
-- **文獻筆記分兩種深度。** 篩文獻時寫速記版，三到五分鐘一篇；要撐假說、當理論依據或提供量表的，再升級成完整筆記。
-- **引用一律寫 `[@citekey]`**，用 Pandoc 轉成 Word 後可以繼續用 Zotero 管理，做法和還沒測的部分見 [`04_論文草稿/說明.md`](04_論文草稿/說明.md)。
-- **AI 寫的筆記要開新對話核對**，寫的那個對話看不出自己的錯。
-
 ## 第一週清單
 
 - [ ] Zotero 裝好 Better BibTeX，設好 citekey 公式（見下一節）
@@ -62,31 +53,7 @@ _tools/                  extract_text.py 把 PDF 轉成標好頁碼的文字，c
 - **citekey 定了就不改**：筆記改名會讓連結斷掉。
 - **PDF 留在 Zotero 就好**：CLI 版的 prompt 會透過 Better BibTeX，用 citekey 查出 PDF 在 Zotero 存放區的位置直接讀，不用另外複製或改檔名。跑的時候 Zotero 要開著。
 
-中文作者姓名用單欄還是兩欄、語言欄怎麼填，見 mis-thesis-guide 文獻管理頁的[〈中文文獻：作者姓名與語言欄〉](https://wayhong0928.github.io/mis-thesis-guide/pages/tools-knowledge.html)（2.3.8）；校外連線、Better BibTeX 安裝、Word 引用也在同一頁。範本不需要任何 Obsidian 外掛，想用 Zotero 相關外掛的話，各外掛的維護狀況見[範本說明頁](https://wayhong0928.github.io/mis-thesis-guide/pages/thesis-notes-template.html)第二節。
-
-## 寫作流程
-
-```mermaid
-flowchart LR
-  P["論文卡<br/>一篇一張"] --> C["構念卡"]
-  P --> H["推演卡<br/>一條假說一張"]
-  T["理論卡"] --> W2["第二章"]
-  C --> W2
-  H --> W2
-  H --> W3["第三章"]
-  M["方法卡"] --> W3
-```
-
-推演卡兩章都會用到：第二章寫在對應理論那節的最後一段，第三章列成研究假說。
-
-1. **找論文**：看 `研究設計速查.md` 哪條假說證據薄，帶著缺口去找。
-2. **讀＋做筆記**：在 Zotero 的 PDF 上劃線，照填寫規則寫論文卡；還不確定用不用得到的，先寫速記版。
-3. **推導假說**：先寫推演卡，看清每條箭頭需要哪幾篇證據撐；缺證據就回第 1 步。
-4. **收料進構念卡**：打開構念卡，從反向連結看有哪些論文卡提供了材料，整理成定義、共識、爭議。
-5. **寫進正文**：面對構念卡、推演卡、方法卡寫 `04_論文草稿`，不直接面對論文卡。
-6. **收尾**：照 [`04_論文草稿/說明.md`](04_論文草稿/說明.md) 轉成 Word，由 Zotero 產生參考文獻；對照假說表，確認每條假說在第二章有文獻、在第三章有推導。
-
-計畫書定稿、收資料前、口試前，各用 prompt 第 6 段做一次論證健檢。
+中文作者姓名用單欄還是兩欄、語言欄怎麼填，見 mis-thesis-guide 文獻管理頁的[〈中文文獻：作者姓名與語言欄〉](https://wayhong0928.github.io/mis-thesis-guide/pages/tools-knowledge.html)（2.3.8）；校外連線、Better BibTeX 安裝、Word 引用也在同一頁，Zotero 的日期欄位怎麼填看 2.3.6。範本不需要任何 Obsidian 外掛，想用 Zotero 相關外掛的話，各外掛的維護狀況見[範本說明頁](https://wayhong0928.github.io/mis-thesis-guide/pages/thesis-notes-template.html)。
 
 ## 怎麼更新
 

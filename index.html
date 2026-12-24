@@ -83,11 +83,6 @@ ol.flow li::before {
 }
 ol.flow strong { display: block; }
 .prompt { color: var(--muted); font-size: 0.92rem; }
-table { width: 100%; border-collapse: collapse; background: var(--surface); font-size: 0.95rem; }
-th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
-th { background: var(--accent-soft); }
-td:first-child { white-space: nowrap; }
-.table-wrap { overflow-x: auto; }
 ul { padding-left: 1.3em; }
 li { margin-bottom: 6px; }
 footer { margin-top: 56px; color: var(--muted); font-size: 0.9rem; }
@@ -117,6 +112,7 @@ footer { margin-top: 56px; color: var(--muted); font-size: 0.9rem; }
 header h1 { padding-right: 44px; }
 @media print { .themebtn { display: none; } }
 </style>
+<link rel="stylesheet" href="assets/family.css">
 <script>
 (function () {
   try {
@@ -131,9 +127,10 @@ header h1 { padding-right: 44px; }
 
 <header>
   <h1>論文筆記庫範本</h1>
-  <p class="lead">給碩士生用的 Obsidian 筆記庫。讀過的論文、研究的構念、假說的推導，分成五種筆記存放，寫第二章，以及第三章的假說和統計判準時，從筆記取材。範本附了模板、填寫規則、一張文獻矩陣，以及可以直接貼給 AI 的 prompt。</p>
+  <p class="lead">給碩士生用的論文筆記庫，用 Obsidian（筆記軟體）打開。讀過的論文、研究的構念、假說的推導，分成五種筆記存放，寫第二章，以及第三章的假說和統計判準時，從筆記取材。範本附了模板、填寫規則、一張文獻矩陣，以及可以直接貼給 AI 的 prompt（寫好的指令文字）。需要 Obsidian 和 Zotero（管理文獻的軟體），兩個都免費；AI 可有可無。</p>
   <div class="actions">
-    <a class="btn primary" href="https://github.com/wayhong0928/thesis-notes-template">到 GitHub 下載</a>
+    <a class="btn primary" href="https://github.com/wayhong0928/thesis-notes-template/archive/refs/heads/main.zip">下載範本（ZIP）</a>
+    <a class="btn" href="#install">怎麼裝</a>
     <a class="btn" href="https://github.com/wayhong0928/thesis-notes-template/blob/main/00_%E7%B8%BD%E8%A6%BD/prompt.md">看 prompt</a>
     <a class="btn" href="https://wayhong0928.github.io/mis-thesis-guide/pages/thesis-notes-template.html">設計理由與完整說明</a>
   </div>
@@ -147,39 +144,20 @@ header h1 { padding-right: 44px; }
 <section class="fam fam-pains" aria-labelledby="fam-pains-h">
 <h2 id="fam-pains-h">你是不是卡在這裡</h2>
 <div class="fam-pain-grid">
-<div class="fam-pain"><b>讀了幾十篇，要寫的時候找不到</b><q>那個構念的定義，到底是哪一篇說的？</q><p>每篇寫一張論文卡、連到構念卡，寫某一節時打開構念卡，研究同一個構念的論文都在反向連結裡。</p><p class="fam-go"><a href="#notes">五種筆記</a></p></div>
-<div class="fam-pain"><b>AI 寫的筆記不知道能不能信</b><q>它說第 5 頁有這個數字，真的有嗎？</q><p>寫筆記和核對分兩個對話做，每個數字都標頁碼，核對過才填 verified 日期。</p><p class="fam-go"><a href="#ai">AI 做什麼、你做什麼</a><a href="https://github.com/wayhong0928/thesis-notes-template/blob/main/00_%E7%B8%BD%E8%A6%BD/prompt.md">prompt 第 3 段</a></p></div>
+<div class="fam-pain"><b>讀了幾十篇，要寫的時候找不到</b><q>那個構念的定義，到底是哪一篇說的？</q><p>每篇寫一張論文卡、連到構念卡，寫某一節時打開構念卡，研究同一個構念的論文都列在反向連結（連到這張卡的筆記清單）裡。</p><p class="fam-go"><a href="#notes">五種筆記</a></p></div>
+<div class="fam-pain"><b>AI 寫的筆記不知道能不能信</b><q>它說第 5 頁有這個數字，真的有嗎？</q><p>寫筆記和核對分兩個對話做，每個數字都標頁碼，核對過才填 verified 日期。</p><p class="fam-go"><a href="#flow">每一步 AI 幫什麼</a><a href="https://github.com/wayhong0928/thesis-notes-template/blob/main/00_%E7%B8%BD%E8%A6%BD/prompt.md">prompt 第 3 段</a></p></div>
 <div class="fam-pain"><b>假說一改版，筆記全要改</b><q>H2 拆成兩條了，前面寫的筆記怎麼辦？</q><p>假說編號只寫在研究設計速查和推演卡，論文卡不寫，改版時一份都不用動。</p><p class="fam-go"><a href="#notes">兩份總表</a></p></div>
 </div>
 </section>
 
-<!-- family:flow:start -->
-<link rel="stylesheet" href="assets/family.css">
-<div class="fam fam-flow" role="region" aria-labelledby="fam-flow-h">
-<h2 id="fam-flow-h">在整套論文流程的哪一站</h2>
-<a class="fam-guide" style="--i:0" href="https://wayhong0928.github.io/mis-thesis-guide/"><b>論文指南</b><span>每一站該怎麼做，都有一頁說明</span></a>
-<ol class="fam-stages">
-<li class="fam-stage" style="--i:1"><b>找題目</b><a class="fam-chip" href="https://github.com/wayhong0928/mis-thesis-skills">thesis-toolkit</a></li>
-<li class="fam-stage fam-on" style="--i:2"><b>讀文獻</b><span class="fam-chip fam-here" aria-current="page">論文筆記庫範本<em class="fam-tag">你在這裡</em></span></li>
-<li class="fam-stage" style="--i:3"><b>設計與分析</b><a class="fam-chip" href="#notes">假說推導：推演卡</a></li>
-<li class="fam-stage" style="--i:4"><b>寫論文</b><a class="fam-chip" href="https://wayhong0928.github.io/mis-thesis-guide/pages/prompts.html#skill-lite-writing">檢查寫法的提示詞</a></li>
-<li class="fam-stage" style="--i:5"><b>口試與修訂</b><a class="fam-chip" href="https://wayhong0928.github.io/md-to-slides/">md-to-slides</a></li>
-</ol>
-<div class="fam-base" style="--i:6"><b>每一站都用得到的 AI 工作環境</b><a class="fam-chip" href="https://wayhong0928.github.io/claude-workflow-template/">Claude Code 工作流 template</a><a class="fam-chip" href="https://wayhong0928.github.io/ai-agent-notes/">AI Agent 筆記</a></div>
-<p class="fam-more"><a href="https://wayhong0928.github.io/mis-thesis-guide/pages/ai-thesis-stages.html">看整套流程怎麼走</a></p>
-</div>
-<!-- family:flow:end -->
-
-<section class="fam fam-install" aria-labelledby="fam-install-h">
+<section id="install" class="fam fam-install" aria-labelledby="fam-install-h">
   <h2 id="fam-install-h">怎麼裝</h2>
   <div class="fam-box">
   <ul>
-    <li><strong>用 AI 安裝</strong>：在終端機開 Claude Code 或 Codex，貼上 <a href="https://github.com/wayhong0928/thesis-notes-template/blob/main/00_%E7%B8%BD%E8%A6%BD/prompt.md">prompt</a> 第 0 段。</li>
-    <li><strong>自己來</strong>：在 <a href="https://github.com/wayhong0928/thesis-notes-template">GitHub 頁面</a>按綠色 Code、Download ZIP，解壓縮後用 Obsidian「開啟資料夾作為儲存庫」，先讀 <code>00_總覽/開始使用.md</code>。</li>
-    <li>Zotero 的 citekey 公式看 <a href="https://github.com/wayhong0928/thesis-notes-template#zotero-怎麼接">README 的「Zotero 怎麼接」</a>；日期格式、中文作者姓名怎麼填，看 mis-thesis-guide 的<a href="https://wayhong0928.github.io/mis-thesis-guide/pages/tools-knowledge.html">文獻管理頁</a> 2.3.6、2.3.8 節。</li>
-    <li>想連 thesis-toolkit 一起裝好，看論文指南的<a href="https://wayhong0928.github.io/mis-thesis-guide/pages/ai-quickstart-agent.html">Claude Code／Codex 一小時上手</a>第十節。</li>
+    <li><strong>自己來</strong>：裝好 <a href="https://obsidian.md/download">Obsidian</a> 和 <a href="https://www.zotero.org/download/">Zotero</a>（管理文獻的軟體），兩個都免費。再<a href="https://github.com/wayhong0928/thesis-notes-template/archive/refs/heads/main.zip">下載 ZIP</a> 解壓縮，用 Obsidian 的「開啟資料夾作為儲存庫」打開，先讀 <code>00_總覽/開始使用.md</code>。</li>
+    <li><strong>用 AI 安裝</strong>：在終端機開 Claude Code 或 Codex，貼上 <a href="https://github.com/wayhong0928/thesis-notes-template/blob/main/00_%E7%B8%BD%E8%A6%BD/prompt.md">prompt</a> 第 0 段，它會連 Zotero 和 Obsidian 一起裝。</li>
   </ul>
-  <p>範本裡的 <code>Davis1989</code>、<code>PU_知覺有用性</code>、<code>知覺有用性→使用意圖</code> 是一組填好的示範，彼此有連結，看懂後可以刪掉。</p>
+  <p>完整步驟看 README 的<a href="https://github.com/wayhong0928/thesis-notes-template#下載與開啟">「下載與開啟」</a>，Zotero 要改的設定看<a href="https://github.com/wayhong0928/thesis-notes-template#zotero-怎麼接">「Zotero 怎麼接」</a>。</p>
   </div>
 </section>
 
@@ -192,15 +170,9 @@ header h1 { padding-right: 44px; }
   </div>
 </section>
 
-<section>
-  <h2>它解決什麼問題</h2>
-  <p>文獻讀了幾十篇，筆記散在 PDF 劃線、Word 和腦袋裡；到了要寫文獻探討時，又得一篇一篇翻回去找「誰說過這個構念怎麼定義」。這個範本把筆記拆成五種，彼此用連結串起來：</p>
-  <div class="principle">讀的時候面對論文卡，寫的時候面對構念卡。</div>
-  <p>每讀一篇就寫一張論文卡，連到它談到的構念。要寫某個構念那一節時，打開構念卡，研究同一個構念的論文卡都列在反向連結裡。</p>
-</section>
-
 <section id="notes">
   <h2>五種筆記</h2>
+  <div class="principle">讀的時候面對論文卡，寫的時候面對構念卡。</div>
   <div class="cards">
     <div class="card">
       <h3>論文卡</h3>
@@ -254,35 +226,19 @@ header h1 { padding-right: 44px; }
   <p style="margin-top:12px">另外兩份總表放在 <code>00_總覽</code>：<code>術語表.md</code> 固定每個構念的中文譯名，<code>研究設計速查.md</code> 放研究問題、假說表，以及理論借用、構念邊界、主張強度三張表。整個筆記庫只有研究設計速查和推演卡寫假說編號，假說改版時，論文卡一份都不用動。</p>
 </section>
 
-<section>
+<section id="flow">
   <h2>流程</h2>
+  <p>不用 AI 也能照模板手寫。要用的話，prompt 有網頁版（ChatGPT、Claude 的專案）和 CLI 版（在終端機跑的 Claude Code、Codex），每一段後面都寫了 AI 回來後你要檢查什麼。</p>
   <ol class="flow">
     <li><strong>安裝與匯入</strong>裝好 Zotero、Better BibTeX、Obsidian，下載範本，用 Obsidian 開啟。<div class="prompt">Prompt 第 0 段：Claude Code 或 Codex 幫你裝，畫面上的設定一步一步帶你點。</div></li>
     <li><strong>填兩份總表</strong>從計畫書整理出術語表和研究設計速查。<div class="prompt">Prompt 第 1 段：AI 從計畫書填初稿，前後不一致的地方列給你決定。</div></li>
-    <li><strong>找論文、寫論文卡</strong>看假說表哪條證據薄，帶著缺口去找文獻，存進 Zotero。讀完照填寫規則寫論文卡，檔名用 Zotero 的 citekey。<div class="prompt">Prompt 第 2 段：AI 用 citekey 找到 Zotero 裡的 PDF 直接讀，寫出筆記草稿。</div></li>
+    <li><strong>找論文、寫論文卡</strong>看假說表哪條證據薄，帶著缺口去找文獻，存進 Zotero。讀完照填寫規則寫論文卡，檔名用 citekey（Zotero 裡每篇文獻的代號，例如 Davis1989）。<div class="prompt">Prompt 第 2 段：AI 用 citekey 找到 Zotero 裡的 PDF 直接讀，寫出筆記草稿。</div></li>
     <li><strong>開新對話核對</strong>寫筆記的那個對話看不出自己的錯，換一個對話，最好換一個模型，逐條對回原文。<div class="prompt">Prompt 第 3 段：抽查數字、頁碼、構念有沒有被改名、用詞有沒有比研究設計更強。</div></li>
     <li><strong>寫推演卡</strong>每條假說一張，看清楚每條箭頭要靠哪幾篇撐；證據不夠就回第 3 步。<div class="prompt">Prompt 第 5 段：檢查推導有沒有跳步、證據型態填得對不對。</div></li>
     <li><strong>收料進構念卡</strong>打開構念卡，從反向連結把論文卡的材料整理成定義、共識、爭議。<div class="prompt">Prompt 第 4 段：AI 整理草稿，每句標出來自哪張論文卡。</div></li>
-    <li><strong>寫正文</strong>面對構念卡、推演卡、方法卡寫 <code>04_論文草稿</code>，不直接面對論文卡。引用寫成 <code>[@citekey]</code>，轉成 Word 後由 Zotero 產生參考文獻。</li>
+    <li><strong>寫正文</strong>面對構念卡、推演卡、方法卡寫 <code>04_論文草稿</code>，不直接面對論文卡。引用寫成 <code>[@citekey]</code>，轉成 Word 後由 Zotero 產生參考文獻。推演卡兩章都會用到，第二章寫在對應理論那節的最後一段，第三章列成研究假說。寫完對照假說表，確認每條假說在第二章有文獻、在第三章有推導。</li>
     <li><strong>論證健檢</strong>計畫書定稿、收資料前、口試前各做一次。<div class="prompt">Prompt 第 6 段：對照三張表和草稿，列出理論稱呼、構念重疊、用詞過強的地方，不改檔。</div></li>
   </ol>
-</section>
-
-<section id="ai">
-  <h2>AI 在每一步做什麼、你做什麼</h2>
-  <div class="table-wrap">
-  <table>
-    <thead><tr><th>步驟</th><th>AI 做</th><th>你做</th></tr></thead>
-    <tbody>
-      <tr><td>寫論文卡</td><td>讀全文、填模板、每個數字標頁碼，對你研究的用處標成〔推論〕草稿</td><td>確認頁碼範圍涵蓋全文，〔推論〕的句子自己改寫或刪掉</td></tr>
-      <tr><td>核對</td><td>在新對話逐條對回原文，列出不通過的地方</td><td>不通過的地方自己回 PDF 再看一次，通過的也抽幾個數字對，處理完填上 <code>verified</code> 日期</td></tr>
-      <tr><td>構念卡</td><td>從論文卡整理共識與爭議，每句附來源</td><td>抽 3 個來源回論文卡核對，「本研究的切入點」自己寫</td></tr>
-      <tr><td>推演卡</td><td>找推導跳步、檢查證據型態</td><td>補得起來的自己補，補不起來的帶去問老師</td></tr>
-      <tr><td>論證健檢</td><td>對照三張表，列出撐不住的地方和原句位置</td><td>先填好三張表，每個問題回到原句自己判斷</td></tr>
-    </tbody>
-  </table>
-  </div>
-  <p style="margin-top:12px">Prompt 都有網頁版（ChatGPT、Claude 的專案）和 CLI 版（Claude Code、Codex）兩種。範本本身不放任何 AI 工具的設定檔，不用 AI 也能照模板手寫。</p>
 </section>
 
 <!-- family:cards:start -->

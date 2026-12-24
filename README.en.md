@@ -6,9 +6,9 @@ An Obsidian vault template for master's students taking thesis notes: templates 
 
 **All notes, templates, and prompts are in Traditional Chinese.** This page is the only English part.
 
-The prompts are plain text and don't depend on any AI tool, and the repo contains no AI tool configuration files. Some sections have been tested with Claude Code and Codex; the web apps, Mac, and installing from scratch haven't been tested yet. Which sections were tested and how is in section 7 of the [template guide page](https://wayhong0928.github.io/mis-thesis-guide/pages/thesis-notes-template.html) on mis-thesis-guide (Chinese).
+The prompts are plain text and don't depend on any AI tool, and the repo contains no AI tool configuration files. Some sections have been tested with Claude Code and Codex; the web apps, Mac, and installing from scratch haven't been tested yet. Which sections were tested and how is covered at the end of the [template guide page](https://wayhong0928.github.io/mis-thesis-guide/pages/thesis-notes-template.html) on mis-thesis-guide (Chinese).
 
-Intro page (Chinese): <https://wayhong0928.github.io/thesis-notes-template/>
+The intro page (Chinese) shows the five kinds of notes and the eight steps from installation to the final argument check: <https://wayhong0928.github.io/thesis-notes-template/>
 
 ## Download and open
 
@@ -16,9 +16,10 @@ Intro page (Chinese): <https://wayhong0928.github.io/thesis-notes-template/>
 
 **By hand**:
 
-1. Click the green **Code** button at the top of this page, then **Download ZIP**, and unzip it wherever you like (for example `Documents/Thesis/02_notes`).
-2. Open Obsidian, choose "Open folder as vault", and pick the unzipped folder.
-3. Read `00_總覽/開始使用.md` (Getting started) first.
+1. Install [Obsidian](https://obsidian.md/download) and [Zotero](https://www.zotero.org/download/); both are free.
+2. Click the green **Code** button at the top of this page, then **Download ZIP**, and unzip it wherever you like (for example `Documents/Thesis/02_notes`).
+3. Open Obsidian, choose "Open folder as vault", and pick the unzipped folder.
+4. Read `00_總覽/開始使用.md` (Getting started) first.
 
 ## What's inside
 
@@ -38,16 +39,6 @@ _tools/                  extract_text.py turns a PDF into text with page markers
 
 Folders `01` to `06` each have a `說明.md` (readme) with its file naming rules and usage. `Davis1989`, `PU_知覺有用性` (perceived usefulness), and `知覺有用性→使用意圖` (perceived usefulness → intention to use) are filled-in examples; delete them once you've got the idea.
 
-## Design decisions
-
-- **Literature notes don't carry your own hypothesis numbers.** A paper note links only to construct notes. Hypothesis numbers appear only in `研究設計速查.md` and in the `hypothesis` field of derivation notes, so when you revise or renumber hypotheses, no literature note has to change.
-- **Derivation notes are named after the relationship** (`知覺有用性→使用意圖`), with no H number in the file name.
-- **Constructs from the original paper are translated as the paper names them**, not renamed to match your study. The mapping lives only in the variable table.
-- **Write TBD rather than something wrong.** Chapter 2 draws directly on these notes. A checked note is faithful to the paper; whether you borrowed the theory correctly, whether your constructs are distinct, and whether your claims go beyond your design are checked separately, with sections 5 to 7 of `研究設計速查.md` and prompt 6.
-- **Literature notes come in two depths.** While screening papers, write a quick note in three to five minutes. Upgrade it to a full note when the paper supports a hypothesis, grounds your theory, or supplies a scale.
-- **Citations are always written as `[@citekey]`**, so Zotero can keep managing them after you convert the draft to Word with Pandoc. The steps, and what hasn't been tested yet, are in [`04_論文草稿/說明.md`](04_論文草稿/說明.md) (Chinese).
-- **Check AI-written notes in a new conversation.** The conversation that wrote a note can't see its own mistakes.
-
 ## First-week checklist
 
 - [ ] Install Better BibTeX in Zotero and set the citekey formula (see the next section)
@@ -65,31 +56,7 @@ The vault and Zotero are matched by **citekey**: a literature note's file name i
 - **Don't change a citekey once it's set**: renaming a note breaks its links.
 - **Leave PDFs in Zotero**: the CLI prompts use Better BibTeX to look up a PDF's location in Zotero storage by citekey and read it there, so you don't need to copy or rename files. Zotero has to be running.
 
-Whether Chinese author names go in one field or two, and how to fill in the language field, is covered in ["Chinese sources: author names and the language field"](https://wayhong0928.github.io/mis-thesis-guide/pages/tools-knowledge.html) (2.3.8) on the mis-thesis-guide reference management page (Chinese), along with off-campus access, Better BibTeX installation, and citing in Word. The template needs no Obsidian plugins. If you want a Zotero-related plugin, section 2 of the [template guide page](https://wayhong0928.github.io/mis-thesis-guide/pages/thesis-notes-template.html) covers how well each one is maintained.
-
-## Writing workflow
-
-```mermaid
-flowchart LR
-  P["Paper note<br/>one per paper"] --> C["Construct note"]
-  P --> H["Derivation note<br/>one per hypothesis"]
-  T["Theory note"] --> W2["Chapter 2"]
-  C --> W2
-  H --> W2
-  H --> W3["Chapter 3"]
-  M["Method note"] --> W3
-```
-
-A derivation note feeds both chapters: the last paragraph of the matching theory section in chapter 2, and the research hypotheses in chapter 3.
-
-1. **Find papers**: check which hypotheses in `研究設計速查.md` have thin evidence and search with that gap in mind.
-2. **Read and take notes**: highlight the PDF in Zotero and write the paper note following the rules; if you aren't sure you will use the paper, write a quick note first.
-3. **Derive hypotheses**: write the derivation note first to see which papers each arrow needs; if evidence is missing, go back to step 1.
-4. **Gather into construct notes**: open a construct note, use its backlinks to see which paper notes supply material, and organize it into definitions, agreements, and disputes.
-5. **Write the thesis**: write `04_論文草稿` from construct, derivation, and method notes, not from paper notes directly.
-6. **Wrap up**: convert the draft to Word following [`04_論文草稿/說明.md`](04_論文草稿/說明.md) and let Zotero generate the reference list; go through the hypothesis table and confirm each hypothesis has literature in chapter 2 and a derivation in chapter 3.
-
-Run prompt 6, the argument check, three times: when you finalize the proposal, before you collect data, and before the defense.
+Whether Chinese author names go in one field or two, and how to fill in the language field, is covered in ["Chinese sources: author names and the language field"](https://wayhong0928.github.io/mis-thesis-guide/pages/tools-knowledge.html) (2.3.8) on the mis-thesis-guide reference management page (Chinese), along with off-campus access, Better BibTeX installation, citing in Word, and the Zotero date field (2.3.6). The template needs no Obsidian plugins. If you want a Zotero-related plugin, the [template guide page](https://wayhong0928.github.io/mis-thesis-guide/pages/thesis-notes-template.html) covers how well each one is maintained.
 
 ## Updating
 
