@@ -64,6 +64,17 @@ code { font-family: ui-monospace, Consolas, Menlo, "Noto Sans TC", "PingFang TC"
   background: var(--accent-soft); border-left: 4px solid var(--accent);
   padding: 12px 16px; border-radius: 4px; margin: 16px 0;
 }
+:root { --sig: #c96a00; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sig: #f2a33a; } }
+:root[data-theme="dark"] { --sig: #f2a33a; }
+.sample { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.sample-h { margin-bottom: 8px; }
+.sample dl { margin: 0; font-size: 0.93rem; }
+.sample dl > div { display: grid; grid-template-columns: 9em 1fr; gap: 12px; padding: 5px 0; border-top: 1px solid var(--line); }
+.sample dt { color: var(--muted); }
+.sample dd { margin: 0; overflow-wrap: anywhere; }
+.sample-one { margin: 10px 0; padding: 10px 14px; border-left: 3px solid var(--sig); background: var(--bg); font-size: 0.95rem; }
+.sample figcaption { color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
 .card h3 { margin: 0 0 4px; font-size: 1.05rem; }
@@ -88,6 +99,7 @@ li { margin-bottom: 6px; }
 footer { margin-top: 56px; color: var(--muted); font-size: 0.9rem; }
 @media (max-width: 520px) {
   h1 { font-size: 1.55rem; }
+  .sample dl > div { grid-template-columns: 1fr; gap: 0; }
   ol.flow li { padding-left: 50px; }
 }
 .diagram { display: flex; align-items: stretch; gap: 8px; margin: 20px 0 8px; }
@@ -136,9 +148,21 @@ header h1 { padding-right: 44px; }
   </div>
 </header>
 
-<figure class="fam fam-shot">
-  <a href="https://github.com/wayhong0928/thesis-notes-template/blob/main/03_%E6%96%87%E7%8D%BB%E7%AD%86%E8%A8%98/Davis1989.md"><img src="assets/img/example-note.png" alt="範本附的示範論文卡 Davis1989.md：上方是 citekey、作者、年份、研究方法、樣本等欄位，下方是一句話結論，一句話結論的數字附原文頁碼" width="1200" height="610" loading="lazy"></a>
-  <figcaption>範本附的示範論文卡 <code>03_文獻筆記/Davis1989.md</code> 的開頭，這裡用網頁排版呈現 Markdown 原文，不是 Obsidian 截圖。點圖看完整檔案。</figcaption>
+<figure class="sample">
+  <div class="sample-h"><code>03_文獻筆記/Davis1989.md</code></div>
+  <dl>
+    <div><dt>citekey</dt><dd>Davis1989</dd></div>
+    <div><dt>title</dt><dd>Perceived Usefulness, Perceived Ease of Use, and User Acceptance of Information Technology</dd></div>
+    <div><dt>authors</dt><dd>Fred D. Davis</dd></div>
+    <div><dt>year</dt><dd>1989</dd></div>
+    <div><dt>journal</dt><dd>MIS Quarterly, 13(3), 319–340</dd></div>
+    <div><dt>paper_type</dt><dd>量表開發</dd></div>
+    <div><dt>method</dt><dd>Survey</dd></div>
+    <div><dt>sample</dt><dd>Study 1：112 名 IBM Canada 使用者；Study 2：40 名在職 MBA 學生</dd></div>
+    <div><dt>連結的概念筆記</dt><dd>PU_知覺有用性、PEOU_知覺易用性</dd></div>
+  </dl>
+  <p class="sample-one"><strong>一句話結論</strong>：兩個研究共 152 名使用者、4 套系統，知覺有用性與使用的相關（.63、.85）高於知覺易用性（.45、.59）（PDF p. 2）</p>
+  <figcaption>範本附的示範論文卡，這裡節錄開頭的欄位。橘線那句的數字都附原文頁碼，回頭核對時翻得到。<a href="https://github.com/wayhong0928/thesis-notes-template/blob/main/03_%E6%96%87%E7%8D%BB%E7%AD%86%E8%A8%98/Davis1989.md">看完整檔案</a></figcaption>
 </figure>
 
 <section class="fam fam-pains" aria-labelledby="fam-pains-h">
